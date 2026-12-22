@@ -1459,7 +1459,7 @@ function drawScoreChart(){
 /* ================= 模拟仓：模拟数据库 / 登录 / 估值 / 风险 ================= */
 const DB_KEY = 'asset_radar_db_v1';
 const SESSION_KEY = 'asset_radar_session_v1';
-const SIM_SEED = {"version":7,"createdAt":"2026-12-22","seq":{"user":2,"pf":2,"pos":8,"trade":8,"loan":5},"users":[{"id":1,"username":"demo","name":"演示账户","salt":"demo-salt","hash":"81d9a6d2e3892665","role":"demo","createdAt":"2026-12-22"},{"id":2,"username":"hzj","name":"参考仓位","salt":"hzj-salt","hash":"636a447892885a35","role":"user","createdAt":"2026-12-22"}],"portfolios":[{"id":1,"userId":1,"name":"演示组合","initialCapital":1000000.0,"cash":577230.62,"createdAt":"2026-12-22"},{"id":2,"userId":2,"name":"参考仓位","initialCapital":329314.44,"cash":0,"createdAt":"2026-12-22"}],"positions":[{"assetId":"xau","dir":"long","qty":60,"entryPrice":4170.64,"entryDate":"2026-10-15","leverage":1,"fee":0,"stopLoss":3700,"takeProfit":null,"note":"黄金高位回调后买入","id":1,"portfolioId":1},{"assetId":"btc","dir":"long","qty":0.8,"entryPrice":73800.4,"entryDate":"2026-11-10","leverage":1,"fee":0,"stopLoss":null,"takeProfit":null,"note":"高位接盘（反面教材）","id":2,"portfolioId":1},{"assetId":"btc","dir":"short","qty":0.4,"entryPrice":60218.5,"entryDate":"2026-11-21","leverage":2,"fee":0,"stopLoss":65000,"takeProfit":45000,"note":"破位后顺势试空","id":3,"portfolioId":1},{"assetId":"eth","dir":"long","qty":12,"entryPrice":2053.33,"entryDate":"2026-11-10","leverage":1,"fee":0,"stopLoss":null,"takeProfit":null,"note":"","id":4,"portfolioId":1},{"assetId":"sol","dir":"long","qty":150,"entryPrice":70.48,"entryDate":"2026-11-25","leverage":1,"fee":0,"stopLoss":null,"takeProfit":null,"note":"","id":5,"portfolioId":1},{"assetId":"qqq","dir":"long","qty":60,"entryPrice":707.64,"entryDate":"2026-09-01","leverage":1,"fee":0,"stopLoss":null,"takeProfit":null,"note":"","id":6,"portfolioId":1},{"assetId":"nvda","dir":"long","qty":80,"entryPrice":216.47,"entryDate":"2026-10-20","leverage":1,"fee":0,"stopLoss":null,"takeProfit":null,"note":"","id":7,"portfolioId":1},{"assetId":"bnb","dir":"short","qty":30,"entryPrice":430.6,"entryDate":"2026-12-04","leverage":2,"fee":0,"stopLoss":null,"takeProfit":null,"note":"","id":8,"portfolioId":1}],"trades":[{"id":1,"portfolioId":1,"assetId":"xau","side":"buy","qty":60,"price":4170.64,"date":"2026-10-15","fee":0,"note":"初始建仓"},{"id":2,"portfolioId":1,"assetId":"btc","side":"buy","qty":0.8,"price":73800.4,"date":"2026-11-10","fee":0,"note":"初始建仓"},{"id":3,"portfolioId":1,"assetId":"btc","side":"short","qty":0.4,"price":60218.5,"date":"2026-11-21","fee":0,"note":"初始建仓"},{"id":4,"portfolioId":1,"assetId":"eth","side":"buy","qty":12,"price":2053.33,"date":"2026-11-10","fee":0,"note":"初始建仓"},{"id":5,"portfolioId":1,"assetId":"sol","side":"buy","qty":150,"price":70.48,"date":"2026-11-25","fee":0,"note":"初始建仓"},{"id":6,"portfolioId":1,"assetId":"qqq","side":"buy","qty":60,"price":707.64,"date":"2026-09-01","fee":0,"note":"初始建仓"},{"id":7,"portfolioId":1,"assetId":"nvda","side":"buy","qty":80,"price":216.47,"date":"2026-10-20","fee":0,"note":"初始建仓"},{"id":8,"portfolioId":1,"assetId":"bnb","side":"short","qty":30,"price":430.6,"date":"2026-12-04","fee":0,"note":"初始建仓"}],"loans":[{"id":1,"portfolioId":2,"debtAsset":"btc","debtQty":0.8,"collateral":[{"asset":"bnb","qty":122}],"warn":85,"liquidate":91,"note":"Bitget ①：质押 122 BNB，借出 0.8 BTC","initEq":17756.72},{"id":2,"portfolioId":2,"debtAsset":"btc","debtQty":0.16,"collateral":[{"asset":"sol","qty":160,"label":"BGSOL","factor":1.18835044,"apr":5.25,"factorDate":"2026-12-22"}],"warn":85,"liquidate":91,"note":"Bitget ②：质押 160 BGSOL，借出 0.16 BTC（1 BGSOL = 1.18835044 SOL，年化 +5.25% 增值）","initEq":3699.5},{"id":3,"portfolioId":2,"mode":"margin","debtAsset":"sol","debtQty":4800,"collateral":[{"asset":"usd","qty":242423,"label":"U"},{"asset":"btc","qty":4.817}],"imCoef":0.136512,"mmCoef":0.081907,"note":"Backpack：抵押 242,423 U + 4.817 BTC，借出 4,800 SOL","initEq":184524.09},{"id":4,"portfolioId":2,"debtAsset":"usd","debtQty":175000,"collateral":[{"asset":"sol","qty":4800}],"warn":80,"liquidate":85,"warnTag":"加保证金","liqTag":"清算","note":"JUP：抵押 4,800 SOL，借出 175,000 U（LTV 64%，80% 加保证金 / 85% 清算）","initEq":102728.0},{"id":5,"portfolioId":2,"debtAsset":"usd","debtQty":50000,"collateral":[{"asset":"eth","qty":47.3}],"warn":80,"liquidate":86,"warnTag":"预警","liqTag":"清算","showHF":true,"note":"Lista：抵押 47.3 ETH，借出 50,000 U（LTV 72.21%，健康度 1.19，清算 LTV 86%）","initEq":20606.13}]};
+const SIM_SEED = {"version":8,"createdAt":"2026-12-22","seq":{"user":2,"pf":2,"pos":0,"trade":0,"loan":5},"users":[{"id":2,"username":"hzj","name":"参考仓位","salt":"hzj-salt","hash":"636a447892885a35","role":"user","createdAt":"2026-12-22"}],"portfolios":[{"id":2,"userId":2,"name":"参考仓位","initialCapital":329314.44,"cash":0,"createdAt":"2026-12-22"}],"positions":[],"trades":[],"loans":[{"id":1,"portfolioId":2,"debtAsset":"btc","debtQty":0.8,"collateral":[{"asset":"bnb","qty":122}],"warn":85,"liquidate":91,"note":"Bitget ①：质押 122 BNB，借出 0.8 BTC","initEq":17756.72},{"id":2,"portfolioId":2,"debtAsset":"btc","debtQty":0.16,"collateral":[{"asset":"sol","qty":160,"label":"BGSOL","factor":1.18835044,"apr":5.25,"factorDate":"2026-12-22"}],"warn":85,"liquidate":91,"note":"Bitget ②：质押 160 BGSOL，借出 0.16 BTC（1 BGSOL = 1.18835044 SOL，年化 +5.25% 增值）","initEq":3699.5},{"id":3,"portfolioId":2,"mode":"margin","debtAsset":"sol","debtQty":4800,"collateral":[{"asset":"usd","qty":242423,"label":"U"},{"asset":"btc","qty":4.817}],"imCoef":0.136512,"mmCoef":0.081907,"note":"Backpack：抵押 242,423 U + 4.817 BTC，借出 4,800 SOL","initEq":184524.09},{"id":4,"portfolioId":2,"debtAsset":"usd","debtQty":175000,"collateral":[{"asset":"sol","qty":4800}],"warn":80,"liquidate":85,"warnTag":"加保证金","liqTag":"清算","note":"JUP：抵押 4,800 SOL，借出 175,000 U（LTV 64%，80% 加保证金 / 85% 清算）","initEq":102728.0},{"id":5,"portfolioId":2,"debtAsset":"usd","debtQty":50000,"collateral":[{"asset":"eth","qty":47.3}],"warn":80,"liquidate":86,"warnTag":"预警","liqTag":"清算","showHF":true,"note":"Lista：抵押 47.3 ETH，借出 50,000 U（LTV 72.21%，健康度 1.19，清算 LTV 86%）","initEq":20606.13}]};
 
 let DB = null;
 let session = null;
@@ -1602,6 +1602,22 @@ function migrateAccounts(){
       });
     }
     DB.portfolios.forEach(function(p){ if(p.name === 'Bitget + Backpack 模拟仓' || p.name === 'Bitget + JUP + Backpack 模拟仓'){ p.name = 'Bitget + JUP + Lista + Backpack 模拟仓'; changed = true; } });
+    // 只保留 hzj 一个预置账号：移除 demo 及自行注册的其它账号，以及它们的组合 / 持仓 / 借币 / 流水
+    try{
+      const keepU = DB.users.filter(function(u){ return u.username === 'hzj'; })[0];
+      if(keepU){
+        const keepPfIds = DB.portfolios.filter(function(p){ return p.userId === keepU.id; }).map(function(p){ return p.id; });
+        if(DB.users.length > 1 || DB.portfolios.length > keepPfIds.length){
+          DB.users = DB.users.filter(function(u){ return u.id === keepU.id; });
+          DB.portfolios = DB.portfolios.filter(function(p){ return keepPfIds.indexOf(p.id) >= 0; });
+          DB.positions = DB.positions.filter(function(p){ return keepPfIds.indexOf(p.portfolioId) >= 0; });
+          DB.trades = DB.trades.filter(function(t){ return keepPfIds.indexOf(t.portfolioId) >= 0; });
+          DB.loans = DB.loans.filter(function(l){ return keepPfIds.indexOf(l.portfolioId) >= 0; });
+          if(session && session.userId !== keepU.id){ session = null; try{ localStorage.removeItem(SESSION_KEY); }catch(e){} }
+          changed = true;
+        }
+      }
+    }catch(e){ console.error(e); }
     DB.loans.forEach(function(l){
       if(l.initEq == null){ l.initEq = 0; changed = true; }
       if(l.mode === 'margin'){
@@ -1814,19 +1830,15 @@ function stressScenarios(snap){
 function simAuthHTML(){
   return '<div class="panel" style="max-width:480px;margin:26px auto">' +
     '<h2>登录模拟仓</h2>' +
-    '<p class="sub">模拟数据库保存在本机浏览器（localStorage），账号只用于区分不同用户，同一个浏览器里可以注册多个账号，各自的组合互不影响。</p>' +
+    '<p class="sub">模拟数据库保存在本机浏览器（localStorage），请使用预置账号登录。</p>' +
     '<div class="sim-form" style="margin-top:12px">' +
-      '<label class="full">账号<input id="auUser" autocomplete="username" placeholder="如 demo"></label>' +
-      '<label class="full">密码<input id="auPass" type="password" autocomplete="current-password" placeholder="至少 4 位"></label>' +
+      '<label class="full">账号<input id="auUser" autocomplete="username" placeholder="账号"></label>' +
+      '<label class="full">密码<input id="auPass" type="password" autocomplete="current-password" placeholder="密码"></label>' +
     '</div>' +
     '<p class="errmsg" id="authMsg"></p>' +
-    '<div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap">' +
-      '<button class="sbtn primary" data-act="login">登录</button>' +
-      '<button class="sbtn" data-act="register">注册新账号</button>' +
-      '<button class="sbtn" data-act="hzj-fill">填入 hzj 账户</button>' +
-      '<button class="sbtn" data-act="demo-fill">填入演示账号</button>' +
+    '<div style="display:flex;gap:10px;margin-top:6px">' +
+      '<button class="sbtn primary" data-act="login" style="flex:1">登录</button>' +
     '</div>' +
-    '<p class="note">预置账号：<b>hzj</b> / <b>hzj1234</b>（参考仓位：Bitget 2 笔 + JUP 1 笔 + Lista 1 笔 + Backpack 1 笔，同一账号）；<b>demo</b> / <b>demo1234</b>（演示组合 · 8 笔示例持仓）。点上面按钮可自动填入。注册新账号会得到 10 万本金的空组合，本金和现金可在「账户设置」里修改；数据可用「导出数据库 / 导入数据库」备份或迁移。</p>' +
   '</div>';
 }
 function simHeadHTML(u, pf, views){
@@ -2027,27 +2039,12 @@ function renderSim(){
 function simClick(e){
   const b = e.target.closest('[data-act]'); if(!b) return;
   const act = b.dataset.act;
-  if(act === 'login' || act === 'register'){
+  if(act === 'login'){
     const uEl = document.getElementById('auUser'), pEl = document.getElementById('auPass'), msg = document.getElementById('authMsg');
     const un = uEl ? uEl.value.trim() : '', pw = pEl ? pEl.value : '';
-    const err = act === 'login' ? doLogin(un, pw) : doRegister(un, pw);
+    const err = doLogin(un, pw);
     if(err){ if(msg) msg.textContent = err; return; }
     renderSim(); return;
-  }
-  if(act === 'demo-fill'){
-    const uEl = document.getElementById('auUser'), pEl = document.getElementById('auPass');
-    if(uEl) uEl.value = 'demo'; if(pEl) pEl.value = 'demo1234';
-    return;
-  }
-  if(act === 'hzj-fill'){
-    const uEl = document.getElementById('auUser'), pEl = document.getElementById('auPass');
-    if(uEl) uEl.value = 'hzj'; if(pEl) pEl.value = 'hzj1234';
-    return;
-  }
-  if(act === 'bp-fill'){
-    const uEl = document.getElementById('auUser'), pEl = document.getElementById('auPass');
-    if(uEl) uEl.value = 'hzj_bp'; if(pEl) pEl.value = 'hzj1234';
-    return;
   }
   if(act === 'logout'){ doLogout(); renderSim(); return; }
   if(act === 'newpos'){ openPosDrawer(null); return; }
