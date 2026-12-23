@@ -1459,7 +1459,7 @@ function drawScoreChart(){
 /* ================= 模拟仓：模拟数据库 / 登录 / 估值 / 风险 ================= */
 const DB_KEY = 'asset_radar_db_v1';
 const SESSION_KEY = 'asset_radar_session_v1';
-const SIM_SEED = {"version":8,"createdAt":"2026-12-22","seq":{"user":2,"pf":2,"pos":0,"trade":0,"loan":5},"users":[{"id":2,"username":"hzj","name":"参考仓位","salt":"hzj-salt","hash":"636a447892885a35","role":"user","createdAt":"2026-12-22"}],"portfolios":[{"id":2,"userId":2,"name":"参考仓位","initialCapital":329314.44,"cash":0,"createdAt":"2026-12-22"}],"positions":[],"trades":[],"loans":[{"id":1,"portfolioId":2,"debtAsset":"btc","debtQty":0.8,"collateral":[{"asset":"bnb","qty":122}],"warn":85,"liquidate":91,"note":"Bitget ①：质押 122 BNB，借出 0.8 BTC","initEq":17756.72},{"id":2,"portfolioId":2,"debtAsset":"btc","debtQty":0.16,"collateral":[{"asset":"sol","qty":160,"label":"BGSOL","factor":1.18835044,"apr":5.25,"factorDate":"2026-12-22"}],"warn":85,"liquidate":91,"note":"Bitget ②：质押 160 BGSOL，借出 0.16 BTC（1 BGSOL = 1.18835044 SOL，年化 +5.25% 增值）","initEq":3699.5},{"id":3,"portfolioId":2,"mode":"margin","debtAsset":"sol","debtQty":4800,"collateral":[{"asset":"usd","qty":242423,"label":"U"},{"asset":"btc","qty":4.817}],"imCoef":0.136512,"mmCoef":0.081907,"note":"Backpack：抵押 242,423 U + 4.817 BTC，借出 4,800 SOL","initEq":184524.09},{"id":4,"portfolioId":2,"debtAsset":"usd","debtQty":175000,"collateral":[{"asset":"sol","qty":4800}],"warn":80,"liquidate":85,"warnTag":"加保证金","liqTag":"清算","note":"JUP：抵押 4,800 SOL，借出 175,000 U（LTV 64%，80% 加保证金 / 85% 清算）","initEq":102728.0},{"id":5,"portfolioId":2,"debtAsset":"usd","debtQty":50000,"collateral":[{"asset":"eth","qty":47.3}],"warn":80,"liquidate":86,"warnTag":"预警","liqTag":"清算","showHF":true,"note":"Lista：抵押 47.3 ETH，借出 50,000 U（LTV 72.21%，健康度 1.19，清算 LTV 86%）","initEq":20606.13}]};
+const SIM_SEED = {"version":9,"createdAt":"2026-12-22","seq":{"user":2,"pf":2,"pos":0,"trade":0,"loan":6},"users":[{"id":2,"username":"hzj","name":"参考仓位","salt":"hzj-salt","hash":"636a447892885a35","role":"user","createdAt":"2026-12-22"}],"portfolios":[{"id":2,"userId":2,"name":"参考仓位","initialCapital":320835.94,"cash":0,"createdAt":"2026-12-22"}],"positions":[],"trades":[],"loans":[{"id":1,"portfolioId":2,"debtAsset":"sol","debtQty":148,"collateral":[{"asset":"sol","qty":160,"label":"BGSOL","factor":1.18835044,"apr":5.25,"factorDate":"2026-12-22"}],"warn":85,"liquidate":91,"note":"Bitget ①：质押 160 BGSOL，借出 148 SOL","initEq":2494.03},{"id":2,"portfolioId":2,"debtAsset":"sol","debtQty":2700,"collateral":[{"asset":"btc","qty":4.95}],"warn":85,"liquidate":91,"note":"Bitget ②：质押 4.95 BTC，借出 2,700 SOL","initEq":74975.89},{"id":3,"portfolioId":2,"debtAsset":"sol","debtQty":600,"collateral":[{"asset":"bnb","qty":122}],"warn":85,"liquidate":91,"note":"Bitget ③：质押 122 BNB，借出 600 SOL","initEq":19520.2},{"id":4,"portfolioId":2,"mode":"margin","debtAsset":"sol","debtQty":3000,"collateral":[{"asset":"usd","qty":242427,"label":"U"}],"imCoef":0.136512,"mmCoef":0.081907,"note":"Backpack：抵押 242,427 U，借出 3,000 SOL","initEq":64857.0},{"id":5,"portfolioId":2,"debtAsset":"usd","debtQty":245000,"collateral":[{"asset":"sol","qty":6449}],"warn":80,"liquidate":85,"warnTag":"加保证金","liqTag":"清算","note":"JUP：抵押 6,449 SOL，借出 245,000 U（80% 加保证金 / 85% 清算）","initEq":136716.31},{"id":6,"portfolioId":2,"debtAsset":"usd","debtQty":50000,"collateral":[{"asset":"eth","qty":47.3}],"warn":80,"liquidate":86,"warnTag":"预警","liqTag":"清算","showHF":true,"note":"Lista：抵押 47.3 ETH，借出 50,000 U（LTV 72.21%，健康度 1.19，清算 LTV 86%）","initEq":22272.51}]};
 
 let DB = null;
 let session = null;
@@ -1489,10 +1489,10 @@ function signedMoney(v, dec){
 }
 
 function dbInit(){
-  let raw = null;
+  let raw = null, oldVer = 0;
   try{ raw = JSON.parse(localStorage.getItem(DB_KEY) || 'null'); }catch(e){ raw = null; }
-  if(!raw || !raw.users){ raw = cloneObj(SIM_SEED); }
-  else if((raw.version || 0) < SIM_SEED.version){ raw = mergeSeed(raw); }
+  if(!raw || !raw.users){ raw = cloneObj(SIM_SEED); oldVer = SIM_SEED.version; }
+  else { oldVer = raw.version || 0; if(oldVer < SIM_SEED.version){ raw = mergeSeed(raw); } }
   DB = raw;
   if(!Array.isArray(DB.loans)) DB.loans = [];
   if(!DB.seq) DB.seq = {};
@@ -1532,6 +1532,21 @@ function dbInit(){
     session = (ss && DB.users.some(function(u){ return u.id === ss.userId; })) ? ss : null;
   }catch(e){ session = null; }
   migrateAccounts();
+  if(oldVer < 9) applyLoansFromSeedV9();
+}
+function applyLoansFromSeedV9(){
+  // v9 仓位调整：Bitget 旧借贷清零 → 3 笔新仓；Backpack / JUP 按新仓；Lista 保留
+  try{
+    const hzU = DB.users.filter(function(u){ return u.username === 'hzj'; })[0]; if(!hzU) return;
+    const hzPf = DB.portfolios.filter(function(p){ return p.userId === hzU.id; })[0]; if(!hzPf) return;
+    const seedLoans = (SIM_SEED.loans || []).filter(function(l){ return l.portfolioId === 2; }).map(function(l){
+      const n = cloneObj(l); n.id = ++DB.seq.loan; n.portfolioId = hzPf.id; return n;
+    });
+    if(!seedLoans.length) return;
+    DB.loans = DB.loans.filter(function(l){ return l.portfolioId !== hzPf.id; }).concat(seedLoans);
+    hzPf.initialCapital = Math.round(seedLoans.reduce(function(s, l){ return s + (l.initEq || 0); }, 0) * 100) / 100;
+    dbSave();
+  }catch(e){ console.error(e); }
 }
 function dbSave(){ try{ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }catch(e){} }
 function migrateAccounts(){
