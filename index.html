@@ -1459,7 +1459,7 @@ function drawScoreChart(){
 /* ================= 模拟仓：模拟数据库 / 登录 / 估值 / 风险 ================= */
 const DB_KEY = 'asset_radar_db_v1';
 const SESSION_KEY = 'asset_radar_session_v1';
-const SIM_SEED = {"version":10,"createdAt":"2026-12-22","seq":{"user":2,"pf":2,"pos":0,"trade":0,"loan":6},"users":[{"id":2,"username":"hzj","name":"参考仓位","salt":"hzj-salt","hash":"636a447892885a35","role":"user","createdAt":"2026-12-22"}],"portfolios":[{"id":2,"userId":2,"name":"参考仓位","initialCapital":317405.17,"cash":0,"createdAt":"2026-12-22"}],"positions":[],"trades":[],"loans":[{"id":2,"portfolioId":2,"debtAsset":"sol","debtQty":2700,"collateral":[{"asset":"btc","qty":4.95}],"warn":85,"liquidate":91,"note":"Bitget ②：质押 4.95 BTC，借出 2,700 SOL","initEq":74478.56},{"id":3,"portfolioId":2,"debtAsset":"sol","debtQty":600,"collateral":[{"asset":"bnb","qty":122}],"warn":85,"liquidate":91,"note":"Bitget ③：质押 122 BNB，借出 600 SOL","initEq":19531.8},{"id":4,"portfolioId":2,"mode":"margin","debtAsset":"sol","debtQty":3000,"collateral":[{"asset":"usd","qty":242427,"label":"U"}],"imCoef":0.136512,"mmCoef":0.081907,"note":"Backpack：抵押 242,427 U，借出 3,000 SOL","initEq":65037.0},{"id":5,"portfolioId":2,"debtAsset":"usd","debtQty":245000,"collateral":[{"asset":"sol","qty":6449}],"warn":80,"liquidate":85,"warnTag":"加保证金","liqTag":"清算","note":"JUP：抵押 6,449 SOL，借出 245,000 U（80% 加保证金 / 85% 清算）","initEq":136329.37},{"id":6,"portfolioId":2,"debtAsset":"usd","debtQty":50000,"collateral":[{"asset":"eth","qty":47.3}],"warn":80,"liquidate":86,"warnTag":"预警","liqTag":"清算","showHF":true,"note":"Lista：抵押 47.3 ETH，借出 50,000 U（LTV 72.21%，健康度 1.19，清算 LTV 86%）","initEq":22028.44}]};
+const SIM_SEED = {"version":11,"createdAt":"2026-12-22","seq":{"user":2,"pf":2,"pos":0,"trade":0,"loan":6},"users":[{"id":2,"username":"hzj","name":"参考仓位","salt":"hzj-salt","hash":"636a447892885a35","role":"user","createdAt":"2026-12-22"}],"portfolios":[{"id":2,"userId":2,"name":"参考仓位","initialCapital":317409.22,"cash":0,"createdAt":"2026-12-22"}],"positions":[],"trades":[],"loans":[{"id":2,"portfolioId":2,"debtAsset":"sol","debtQty":2700,"collateral":[{"asset":"btc","qty":4.95}],"warn":85,"liquidate":91,"note":"Bitget ②：质押 4.95 BTC，借出 2,700 SOL","initEq":74327.99},{"id":3,"portfolioId":2,"debtAsset":"sol","debtQty":600,"collateral":[{"asset":"bnb","qty":122}],"warn":85,"liquidate":91,"note":"Bitget ③：质押 122 BNB，借出 600 SOL","initEq":19568.8},{"id":4,"portfolioId":2,"mode":"margin","debtAsset":"sol","debtQty":3000,"collateral":[{"asset":"usd","qty":242427,"label":"U"}],"imCoef":0.124341,"mmCoef":0.062171,"note":"Backpack：抵押 242,427 U，借出 3,000 SOL","initEq":64917.0},{"id":5,"portfolioId":2,"debtAsset":"usd","debtQty":245000,"collateral":[{"asset":"sol","qty":6449}],"warn":80,"liquidate":85,"warnTag":"加保证金","liqTag":"清算","note":"JUP：抵押 6,449 SOL，借出 245,000 U（80% 加保证金 / 85% 清算）","initEq":136587.33},{"id":6,"portfolioId":2,"debtAsset":"usd","debtQty":50000,"collateral":[{"asset":"eth","qty":47.3}],"warn":80,"liquidate":86,"warnTag":"预警","liqTag":"清算","showHF":true,"note":"Lista：抵押 47.3 ETH，借出 50,000 U（LTV 72.21%，健康度 1.19，清算 LTV 86%）","initEq":22008.1}]};
 
 let DB = null;
 let session = null;
@@ -1532,7 +1532,7 @@ function dbInit(){
     session = (ss && DB.users.some(function(u){ return u.id === ss.userId; })) ? ss : null;
   }catch(e){ session = null; }
   migrateAccounts();
-  if(oldVer < 10) applyLoansFromSeedV9();
+  if(oldVer < 11) applyLoansFromSeedV9();
 }
 function applyLoansFromSeedV9(){
   // v9 仓位调整：Bitget 旧借贷清零 → 3 笔新仓；Backpack / JUP 按新仓；Lista 保留
