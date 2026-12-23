@@ -292,6 +292,8 @@ table.corr td{text-align:center;padding:5px 0;border-radius:4px;font-variant-num
 .ro-bar .mailmark{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1f4ed8;opacity:.85}
 .ro-sub{font-size:11px;color:var(--muted);line-height:1.55}
 .ro-sub b{font-weight:600}
+.ro-kv{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:11px;color:var(--muted);margin:4px 0 3px;line-height:1.55}
+.ro-kv b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 /* footer */
 footer{max-width:1360px;margin:0 auto;padding:0 28px 26px;font-size:11.5px;color:#8792a8;line-height:1.8}
 </style>
@@ -2599,28 +2601,43 @@ function simRiskOverviewHTML(pf){
   const items = [];
   rv.forEach(function(v){
     items.push({platform: loanPlatform(v.l), desc: loanShortDesc(v), ltv: v.risk, stage: v.stage,
-      cls: LOAN_STAGE[v.stage].cls, label: loanStageText(v), liqF: v.liqF, liqName: (v.l.liqTag || '强平')});
+      cls: LOAN_STAGE[v.stage].cls, label: loanStageText(v),
+      warnF: v.warnF, warnName: (v.l.warnTag || '补仓'),
+      liqF: v.liqF, liqName: (v.l.liqTag || '强平')});
   });
   mv.forEach(function(v){
     items.push({platform: loanPlatform(v.l), desc: loanShortDesc(v), ltv: v.ltv, stage: v.ltvStage,
-      cls: MARGIN_STAGE[v.ltvStage].cls, label: MARGIN_STAGE[v.ltvStage].label, liqF: v.ltvMmF, liqName: '清算'});
+      cls: MARGIN_STAGE[v.ltvStage].cls, label: MARGIN_STAGE[v.ltvStage].label,
+      warnF: v.ltvImF, warnName: '初始线', liqF: v.ltvMmF, liqName: '强平'});
   });
-  items.sort(function(a, b){ return b.ltv - a.ltv; });
+  items.forEach(function(it){
+    it.distRatio = it.liqF > 0 ? (it.liqF - it.ltv) / it.liqF : 0;   // 距清算比例 =（清算线 − 当前质押率）÷ 清算线
+  });
+  items.sort(function(a, b){ return a.distRatio - b.distRatio; });   // 距清算比例越小越危险，排前面
   const warnN = items.filter(function(x){ return x.stage !== 'normal'; }).length;
   const overN = items.filter(function(x){ return x.ltv >= RISK_MAIL_LINE; }).length;
   const top = items[0];
-  let h = '<div class="panel" id="simRiskTop"><div class="cmp-top"><h2 style="margin:0">仓位风险总览 <span class="hint">' + items.length + ' 个仓位 · 统一按 LTV = 借币负债 ÷ 抵押物市值 · 从高到低排 · 到 75% 触发 QQ 邮箱提醒（后台每 5 分钟检查）</span></h2>' +
-    '<div class="al-counts"><span class="cnt">最高 <b>' + (top.ltv * 100).toFixed(1) + '%</b> ' + esc(top.platform) + '</span><span class="cnt">关注及以上 <b>' + warnN + '</b></span><span class="cnt">已过 75% <b>' + overN + '</b></span></div></div>';
+  let h = '<div class="panel" id="simRiskTop"><div class="cmp-top"><h2 style="margin:0">仓位风险总览 <span class="hint">' + items.length + ' 个仓位 · 按「距清算比例 =（清算线 − 当前质押率）÷ 清算线」从小到大排，越小越危险 · 质押率 = 借币负债 ÷ 抵押物市值 · 到 75% 触发 QQ 邮箱提醒</span></h2>' +
+    '<div class="al-counts"><span class="cnt">最接近清算 <b>' + (top.distRatio * 100).toFixed(1) + '%</b> ' + esc(top.platform) + '</span><span class="cnt">关注及以上 <b>' + warnN + '</b></span><span class="cnt">已过 75% <b>' + overN + '</b></span></div></div>';
   h += '<div class="ro-grid">';
   items.forEach(function(it, i){
-    const dist = (RISK_MAIL_LINE - it.ltv) * 100;
-    const liqDist = (it.liqF - it.ltv) * 100;
+    const dr = it.distRatio * 100;
+    const dw = (it.warnF - it.ltv) * 100;
+    const dl = (it.liqF - it.ltv) * 100;
+    const d100 = (1 - it.ltv) * 100;
+    const mail = (RISK_MAIL_LINE - it.ltv) * 100;
     h += '<div class="ro-card" style="border-left-color:var(--lv-' + it.cls + ')">' +
       '<div class="ro-top"><span>#' + (i + 1) + ' · ' + esc(it.platform) + '</span><span class="lvl ' + it.cls + '" style="height:19px;min-width:22px;font-size:11px">' + esc(it.label) + '</span></div>' +
-      '<div class="ro-ltv tx-' + it.cls + '">' + (it.ltv * 100).toFixed(1) + '%</div>' +
+      '<div class="ro-ltv tx-' + it.cls + '">' + (dr <= 0 ? '已过线' : dr.toFixed(1) + '%') + '</div>' +
+      '<div class="ro-sub" style="margin-top:-2px">距清算比例（越小越危险）</div>' +
+      '<div class="ro-kv">' +
+        '<span>质押率 <b>' + (it.ltv * 100).toFixed(1) + '%</b></span>' +
+        '<span>距' + esc(it.warnName) + ' <b>' + (dw > 0 ? dw.toFixed(1) + 'pt' : '已过') + '</b></span>' +
+        '<span>距' + esc(it.liqName) + ' <b>' + (dl > 0 ? dl.toFixed(1) + 'pt' : '已过') + '</b></span>' +
+        '<span>距100%仓位 <b>' + d100.toFixed(1) + 'pt</b></span>' +
+      '</div>' +
       '<div class="ro-desc" title="' + esc(it.desc) + '">' + esc(it.desc) + '</div>' +
-      '<div class="ro-bar"><i style="width:' + Math.min(100, it.ltv * 100).toFixed(1) + '%;background:var(--lv-' + it.cls + ')"></i><span class="mailmark" title="75% 邮件线"></span></div>' +
-      '<div class="ro-sub">' + (dist <= 0 ? '<b class="tx-red">已过 75% 邮件线</b>' : '距 75% 邮件线 <b>' + dist.toFixed(1) + 'pt</b>') + ' · 距' + esc(it.liqName) + '线 <b>' + liqDist.toFixed(1) + 'pt</b></div>' +
+      '<div class="ro-sub" style="margin-top:3px">' + (mail <= 0 ? '<b class="tx-red">已过 75% 邮件线</b>' : '距 75% 邮件线 <b>' + mail.toFixed(1) + 'pt</b>') + '</div>' +
     '</div>';
   });
   h += '</div></div>';
